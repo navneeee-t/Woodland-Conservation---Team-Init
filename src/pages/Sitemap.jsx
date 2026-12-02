@@ -9,6 +9,7 @@
  * ================================================================================
  */
 
+import ImageAudioButton from "../components/ImageAudioButton";
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import {
   MapContainer,
@@ -634,6 +635,11 @@ export default function Sitemap() {
       gap: 8,
     };
   const isTrailMode = viewMode === VIEW_MODES.TRAIL;
+    const descriptionKey = isTrailMode
+    ? "map.descriptions.trail"
+    : "map.descriptions.overview";
+  const descriptionText = t(descriptionKey);
+  const hasDescriptionText = descriptionText !== descriptionKey;
   const trailLineCoords = useMemo(() => {
     return TRAIL_POI_IDS.map((id) => {
       const poi = pois.find((p) => p.id === id);
@@ -860,11 +866,9 @@ export default function Sitemap() {
                       {poiText(p, "clickText")}
                     </div>
                   )}
-                  {p.audioSrc && (
-                    <div style={{ marginTop: '8px', fontSize: 11, color: "#888" }}>
-                      {t("map.audioAvailable")}
-                    </div>
-                  )}
+                   <div style={{ marginTop: 8 }}>
+                    <ImageAudioButton id={`map-${p.id}`} />
+                  </div>
                 </div>
               </Popup>
             </Marker>
@@ -952,6 +956,35 @@ export default function Sitemap() {
                 last check: {lastCheckedAt.toLocaleTimeString()}
               </div>
             )}
+          </div>
+        </div>
+        
+                {/* Description card with audio */}
+        <div
+          style={{
+            position: "absolute",
+            left: 12,
+            top: 100,
+            zIndex: 20,
+            maxWidth: 320,
+            padding: "12px 16px",
+            borderRadius: 12,
+            display: "flex",
+            gap: 12,
+            alignItems: "flex-start",
+            background: legendTheme.cardBg,
+            border: legendTheme.cardBorder,
+            boxShadow: legendTheme.cardShadow,
+            color: legendTheme.textColor,
+          }}
+        >
+          {!isMobile && hasDescriptionText && (
+            <p style={{ fontSize: 13, lineHeight: 1.45, margin: 0 }}>
+              {descriptionText}
+            </p>
+          )}
+          <div style={{ flexShrink: 0 }}>
+            <ImageAudioButton id={isTrailMode ? "map-trail" : "map-overview"} />
           </div>
         </div>
 

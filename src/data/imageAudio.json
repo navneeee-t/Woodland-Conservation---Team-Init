@@ -56,5 +56,15 @@
     "gallery-8":  "/audio/images/en/gallery-8.mp3",
     "gallery-9":  "/audio/images/en/gallery-9.mp3",
     "home-banner":  "/audio/images/en/home-banner.mp3",
+    "map-exercise-bar":  "/audio/images/en/map-exercise-bar.mp3",
+    "map-farmhouse":  "/audio/images/en/map-farmhouse.mp3",
+    "map-labyrinth":  "/audio/images/en/map-labyrinth.mp3",
+    "map-overview":  "/audio/images/en/map-overview.mp3",
+    "map-sitting":  "/audio/images/en/map-sitting.mp3",
+    "map-telephone-2":  "/audio/images/en/map-telephone-2.mp3",
+    "map-trail":  "/audio/images/en/map-trail.mp3",
+    "map-trailhead":  "/audio/images/en/map-trailhead.mp3",
+    "map-well1":  "/audio/images/en/map-well1.mp3",
+    "map-yellow-birch":  "/audio/images/en/map-yellow-birch.mp3",
     "shop-jam":  "/audio/images/en/shop-jam.mp3"
 }
